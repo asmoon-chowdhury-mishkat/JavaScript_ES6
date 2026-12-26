@@ -1,0 +1,23 @@
+/*
+  Problem 1: Fix the Scope Bug
+  Rewrite using let to fix the output.
+*/
+let status = "Order Placed";
+for(let i = 1; i <= 3; i++) {
+   let status ="Processing item" + i;
+    // console.log(status);
+}
+// console.log("final status-->", status);
+/*
+  Problem 2: Receipt Generator (Template Strings)
+  Build a receipt generator using template strings — take item name,
+  price, qty as input, output formatted multiline receipt.
+
+  Example: Input ("Pen", 20, 3) -> Output "Pen x3 = 60 Taka"
+*/
+const Input = (item, price, qty)=> {
+    let netPrice = qty * price;
+    return `"${item}" x${qty} = ${netPrice} Taka`;
+}
+// console.log(Input("Pen", 20, 3));
+// console.log(Input("Pencil", 10, 5));
