@@ -80,3 +80,77 @@ const mergeStudent = (classA, classB)=> {
   return Array.from(new Set(merge));
 };
 // console.log(mergeStudent(classA, classB));
+
+/*
+  Problem 05: Arrow Function with Default Parameters & Logic
+  Write an arrow function that calculates shipping cost based on
+  order amount. Free shipping if amount >= 1000, otherwise charge
+  a default fee 60 taka.
+
+  Example: calculateShipping(1200) -> "Free Shipping"
+  Example: calculateShipping(500) -> "Shipping Fee: 60 Taka"
+  Example: calculateShipping(500, 100) -> "Shipping Fee: 100 Taka"
+*/
+const calculateShipping = (amount, charge = 60)=> { 
+  // if(amount >= 1000) {
+  //   return "Free Shipping";
+  // } else{
+  //   return `Shipping Fee: ${charge} Taka`;
+  // }
+  //alternative -- ternary operator
+  return amount>=1000? "Free Shipping" : `Shipping Fee: ${charge} Taka`;
+}
+// console.log(calculateShipping(500, 100));
+// console.log(calculateShipping(500));
+// console.log(calculateShipping(1200));
+/*
+  Problem 06: Arrow Function with Multiple Conditions
+  Write an arrow function that assigns a grade based on marks.
+  90+ -> "A+", 80-89 -> "A", 60-79 -> "B", below 60 -> "Fail"
+  Rules: if not number -> return invalid
+
+  Example: getGrade(95) -> "A+"
+  Example: getGrade(82) -> "A"
+  Example: getGrade(45) -> "Fail"
+*/
+const getGrade = mark => {
+  //nested ternary operator used
+  return typeof mark != "number" ? "Invalid" : mark >= 90 ? "A+" : mark >= 80 ? "A" : mark >= 60 ? "B+" : "Fail"
+}
+// console.log(getGrade(56));
+// console.log(getGrade(96));
+// console.log(getGrade(86));
+// console.log(getGrade(76));
+
+/*
+  Problem 07: Nested Response Extractor
+  Extract specific fields from a nested API-like response object using
+  destructuring, with renaming + default value.
+
+  Example: { user: { name: "Rafi", age: 22 } } -> extract name as
+  userName, default age = 18 if missing
+*/
+//object destructure syntax {} = variable
+//array destructure syntax [] = variable
+const responseExtractor = (obj)=> {
+  const {user:{name: userName, age = 18}} = obj;
+  // console.log({userName, age});
+  return {userName, age}
+}
+// console.log(responseExtractor({ user: { name: "Rafi", age: 22 } }
+
+/*
+  Problem 08: Swap & Rest Extractor
+  Swap two variables and extract first/rest elements from an array
+  using destructuring, no temp variable.
+
+  Example: [a, b] = [b, a]
+  Example: [first, ...rest] = [10,20,30,40] -> first=10, rest=[20,30,40]
+*/
+let a = 45;
+let b = 60;
+[a, b] = [b, a];
+// console.log([a, b]);
+const array1 = [10, 20, 30, 40];
+[first, ...rest] = array1;
+// console.log(first, rest); 
