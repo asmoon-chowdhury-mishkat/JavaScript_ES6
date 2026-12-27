@@ -48,8 +48,8 @@ function calculateTotal(discount, ...prices) {
 
   Example: [1,2,3] + [2,3,4] -> [1,2,3,4]
 */
-let  arr1 = [1, 2, 3];
-let  arr2 = [2, 3, 4];
+let arr1 = [1, 2, 3];
+let arr2 = [2, 3, 4];
 let mergedArray = [...arr1, ...arr2];
 // console.log(mergedArray);
 let setArray = Array.from(new Set(mergedArray));
@@ -67,7 +67,7 @@ setArray1.add(20);
 const numbers = [10, 20, 10, 30, 40, 20, 50, 30];
 // const removedDuplicateNumbers = Array.from(new Set(numbers));
 //alternative ==> using spread method.
-const removedDuplicateNumbers =[...new Set(numbers)]
+const removedDuplicateNumbers = [...new Set(numbers)]
 // console.log(removedDuplicateNumbers);
 const classA = ["Rahim", "Karim", "Sakib", "Nadia"];
 const classB = ["Nadia", "Sakib", "Tanvir", "Mim"];
@@ -75,8 +75,8 @@ const mergeStudents = [...classA, ...classB];
 const singeleNames = Array.from(new Set(mergeStudents));
 // console.log(singeleNames);
 //alternative
-const mergeStudent = (classA, classB)=> {
-  let merge =[...classA, ...classB];
+const mergeStudent = (classA, classB) => {
+  let merge = [...classA, ...classB];
   return Array.from(new Set(merge));
 };
 // console.log(mergeStudent(classA, classB));
@@ -91,14 +91,14 @@ const mergeStudent = (classA, classB)=> {
   Example: calculateShipping(500) -> "Shipping Fee: 60 Taka"
   Example: calculateShipping(500, 100) -> "Shipping Fee: 100 Taka"
 */
-const calculateShipping = (amount, charge = 60)=> { 
+const calculateShipping = (amount, charge = 60) => {
   // if(amount >= 1000) {
   //   return "Free Shipping";
   // } else{
   //   return `Shipping Fee: ${charge} Taka`;
   // }
   //alternative -- ternary operator
-  return amount>=1000? "Free Shipping" : `Shipping Fee: ${charge} Taka`;
+  return amount >= 1000 ? "Free Shipping" : `Shipping Fee: ${charge} Taka`;
 }
 // console.log(calculateShipping(500, 100));
 // console.log(calculateShipping(500));
@@ -132,10 +132,10 @@ const getGrade = mark => {
 */
 //object destructure syntax {} = variable
 //array destructure syntax [] = variable
-const responseExtractor = (obj)=> {
-  const {user:{name: userName, age = 18}} = obj;
+const responseExtractor = (obj) => {
+  const { user: { name: userName, age = 18 } } = obj;
   // console.log({userName, age});
-  return {userName, age}
+  return { userName, age }
 }
 // console.log(responseExtractor({ user: { name: "Rafi", age: 22 } }
 
@@ -154,3 +154,51 @@ let b = 60;
 const array1 = [10, 20, 30, 40];
 [first, ...rest] = array1;
 // console.log(first, rest); 
+
+/*
+  Problem 09: Most Expensive Product
+  Given an object of product prices, use Object.keys() or Object.entries() + loop to
+  find the most expensive product.
+
+  Example: { pen: 20, book: 150, bag: 500 } -> "bag"
+*/
+const expensiveProduct = products => {
+  let keys = Object.keys(products);
+  let highest = 0;
+  let expensiveProductName = "";
+  for (let key of keys) {
+    // console.log(key, products[key]);
+    if (highest < products[key]) {
+      highest = products[key];
+      expensiveProductName = key;
+    }
+    // console.log(highest, expensiveProductName)
+  }
+  return `"${expensiveProductName}"`;
+}
+// console.log(expensiveProduct({ pen: 20, book: 150, bag: 500 }));
+// console.log(expensiveProduct({ pen: 20, book: 150, bag: 500, bat: 750 }));
+// console.log(expensiveProduct({ pen: 20, book: 150, bag: 500, football: 1100 }));
+// console.log(expensiveProduct({ pen: 20, book: 150, bag: 500, football: 1100, desktop: 50000 }));
+
+/*
+  Problem 10: Safe Nested Access
+  Safely access deeply nested optional data using ?. and ?? without
+  throwing errors.
+
+  Example: user?.address?.city ?? "City not found" when address is undefined
+*/
+
+const user1 = {
+  name: "Mishkat",
+  address: "Chattogram",
+  company: {
+    companyName: "Uri Uri Jai",
+    salary: 1000
+  }
+};
+const user2 = {
+  name: "Mishkat",
+  address: "Chattogram",
+};
+console.log(user2.company?.companyName?? "not available");
