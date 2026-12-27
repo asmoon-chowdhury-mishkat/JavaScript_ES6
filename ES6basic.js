@@ -461,8 +461,8 @@ let slicedFruits = fruits.slice(1, 3);
 // console.log(slicedFruits);
 
 //quest : accumelator
-let num = [10, 20, 30, 40, 50];
-const sumReduce = num.reduce((accumelator, element, index, arr) => {
+let number = [10, 20, 30, 40, 50];
+const sumReduce = number.reduce((accumelator, element) => {
     console.log(`Accumulator--> ${accumelator}, Element--> ${element}` );
     return accumelator + element;
 }, 0)
