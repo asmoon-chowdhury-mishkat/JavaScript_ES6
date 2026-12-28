@@ -285,10 +285,76 @@ const cartCalculator = (products) => {
     productTotalItems += qty;
     productTotalPrice += price * qty;
   }
-return `Total: ${productTotalItems} items, ${productTotalPrice} Taka`;
+  return `Total: ${productTotalItems} items, ${productTotalPrice} Taka`;
 }
 // console.log(cartCalculator([
 //   { name: "Pen", price: 100, qty: 1 },
 //   { name: "Notebook", price: 100, qty: 2 }
 // ]));
 // console.log(cartCalculator([]));
+
+/*
+  Problem 13: Bulk Discount Applier
+  applyDiscount(prices, rate) — apply a discount % to every price in the
+  array and return a NEW array. The ORIGINAL prices array must stay
+  exactly the same.
+
+  Input:
+    prices = [500, 1000, 250]
+    rate   = 10   (10% discount)
+
+  Output:
+    [450, 900, 225]
+
+  Original prices array must remain [500, 1000, 250] afterwards.
+*/
+
+const applyDiscount = (prices, rate) => {
+  const modifiedData = prices.map(individualPrice => {
+    return (individualPrice - (individualPrice * rate) / 100);
+  })
+  return modifiedData;
+};
+let prices = [500, 1000, 250, 100, 300];
+// console.log(applyDiscount(prices, 10));
+// console.log(applyDiscount([800, 1500, 200], 15));
+// console.log(prices);
+
+/*
+  Problem 14: Passing Students Filter
+  getPassingStudents(students, threshold) — return only the students
+  whose marks are greater than or equal to the given threshold.
+
+  Input:
+    students = [
+      { name: "Rafi", marks: 75 },
+      { name: "Karim", marks: 40 },
+      { name: "Utsho", marks: 60 },
+    ]
+    threshold = 60
+
+  Output:
+    [
+      { name: "Rafi", marks: 75 },
+      { name: "Utsho", marks: 60 },
+    ]
+*/
+
+const getPassingStudents = (student, threshold) => {
+  const filterStudents = student.filter(individualStudent => {
+    return individualStudent.marks >= threshold;
+  })
+  return filterStudents;
+}
+let student = [
+  { name: "Rafi", marks: 75 },
+  { name: "Karim", marks: 40 },
+  { name: "Utsho", marks: 60 },
+]
+// console.log(getPassingStudents(student, 60));
+// console.log(getPassingStudents([
+//   { name: "Kaifi", marks: 45 },
+//   { name: "Rashed", marks: 79 },
+//   { name: "Tahsin", marks: 67 },
+// ], 70)); 
+
