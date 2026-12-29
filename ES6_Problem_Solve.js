@@ -358,3 +358,74 @@ let student = [
 //   { name: "Tahsin", marks: 67 },
 // ], 70)); 
 
+/*
+  Problem 15: User Lookup by ID
+  findUserById(users, id) — find and return the single user object
+  whose id matches. If no user matches,returns "User not found".
+
+  Input:
+    users = [
+      { id: 1, name: "Rafi" },
+      { id: 2, name: "Karim" },
+    ]
+    id = 2
+
+  Output:
+    { id: 2, name: "Karim" }
+*/
+const findUserById = (users, id) => {
+  const lookUpById = users.find((user) => {
+    return user.id === id;
+  });
+  // return lookUpById ? lookUpById  : "User not found"; 
+  //or ,
+  return lookUpById || "User not found";
+
+}
+let users = [
+  { id: 1, name: "Rafi" },
+  { id: 2, name: "Karim" },
+]
+// console.log(findUserById(users, 2));
+// console.log(findUserById([
+//   { id: 11, name: "Rizuq" },
+//   { id: 22, name: "Kewi" },
+//   { id: 16, name: "Jiyo" },
+// ], 11));
+// console.log(findUserById(users, 3));
+
+/*
+  Problem 16: Shopping Cart Total (reduce)
+  getCartTotal(cart) — sum price * qty across every item in the cart
+  using reduce().
+
+  Input:
+    cart = [
+      { name: "Pen", price: 20, qty: 3 },
+      { name: "Notebook", price: 50, qty: 2 },
+    ]
+
+  Output:
+    160   (20*3 + 50*2)
+*/
+
+const getCartTotal = (cart) => {
+  const totalAmount = cart.reduce((accumulator, element) => {
+    return accumulator + (element.price * element.qty);
+  }, 0);
+  return totalAmount;
+}
+let cart = [
+  { name: "Pen", price: 20, qty: 3 },
+  { name: "Notebook", price: 50, qty: 2 },
+];
+
+// console.log(getCartTotal(cart));
+// console.log(getCartTotal([]));
+// console.log(getCartTotal([
+//   { name: "Pencil", price: 5, qty: 3 },
+//   { name: "Khata", price: 30, qty: 2 },
+//   { name: "Calculator", price: 550, qty: 1 },
+// ]));
+
+
