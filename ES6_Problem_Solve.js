@@ -514,3 +514,51 @@ const ShahinLives = createLifeCounter();
 // console.log("Alif Lifes --> ",ALifLives());
 // console.log("Shahin Lifes --> ",ShahinLives());
 // console.log("Lokman Lifes --> ",LokmanLives());
+
+
+//This problem is array sort() method related.
+/*
+  Problem 19: Custom Sort — Descending Numbers
+  sortDescending(nums) — sort an array of numbers from largest to
+  smallest, using a comparator callback passed to .sort(). Return a
+  NEW array — don't mutate the original nums array.
+
+  Input:
+    [1, 10, 2, 25, 3]
+
+  Output:
+    [25, 10, 3, 2, 1]
+*/
+const sortDescending = (nums)=> {
+  const numsSpread = [...nums];
+  const descendingOrderOfNums = numsSpread.sort((a, b) =>  b-a);
+  return descendingOrderOfNums;
+}
+// let someNumber = [17, 10, 2, 25, 3, 35 , 11, 1];
+// console.log(sortDescending([1, 10, 2, 25, 3]));
+// console.log(sortDescending(someNumber));
+// console.log(someNumber); // Original remain unchanged due to spread operator.
+
+/*
+  Problem 20: Custom Sort — Ascending Numbers and finding lowest number of array
+  sortAscending(nums) — sort an array of numbers from Smallest to
+  largest, using a comparator callback passed to .sort(). Return a
+  NEW array — don't mutate the original nums array. at last find the smallest number.
+
+  Input:
+    [17, 10, 2, 25, 3, 35 , 11, 1]
+    [10, 8, 6, 4, 2, 0]
+
+  Output:
+    [1, 2, 3, 10, 11, 17, 25, 35]
+*/
+
+const sortAscending = (nums) => {
+  const numsSpread = [...nums];
+  const ascendingOrderOfNums = numsSpread.sort((a, b)=> a - b);
+  console.log("Smallest Numm = ",ascendingOrderOfNums[0]);
+  return ascendingOrderOfNums;
+} ;
+// console.log(sortAscending([17, 10, 2, 25, 3, 35 , 11, 1]));
+// console.log(sortAscending([10, 8, 6, 4, 2, 0]));
+
