@@ -30,7 +30,7 @@ function admissionConfirmationMail(name, amount) {
     let message = `Hello, ${name || "student"},
     Your payment is successful.
     Your paid amount is ${amount}`;
-    return message;               
+    return message;
 }
 // console.log(admissionConfirmationMail("", 21500));
 
@@ -76,27 +76,27 @@ let officerInfo = {
     age: 24,
     designation: 'Senior Lead Instructor'
 }
-let additionalInfo = {...officerInfo, salary: 65000}
+let additionalInfo = { ...officerInfo, salary: 65000 }
 // console.log(officerInfo);
 // console.log(additionalInfo);
 
 function sumOfMoney(a, b, c, ...restNumbers) {
     // console.log("this is rest
-    
+
     let sum = 0;
-    for(let numbers of restNumbers) {
+    for (let numbers of restNumbers) {
         sum += numbers;
     }
-    return a+b+c+sum;
-    
+    return a + b + c + sum;
+
 }
 // console.log(sumOfMoney(100, 200, 300, 400, 500, 600));
 // console.log(sumOfMoney(100));
 
 function numMultiply(multiplier, ...productElement) {
     let total = 0;
-    for(let element of productElement) {
-        total+=multiplier * element;
+    for (let element of productElement) {
+        total += multiplier * element;
     }
     return total;
 }
@@ -106,24 +106,24 @@ let sayGreet = personName => `Hello ${personName}, Good morning`;
 // console.log(sayGreet('Mahmud'));
 
 const calculationOfMath = (a, b) => {
-    let sum = a+b;
-    let multiply = sum *2;
+    let sum = a + b;
+    let multiply = sum * 2;
     return multiply;
 }
 // console.log(calculationOfMath(100, 100));
 
-let goodbye = () =>"Good Bye!";
+let goodbye = () => "Good Bye!";
 // console.log(goodbye());
 
 
 const student = {
     name: "Uthso",
     age: 26,
-    showName: function(){
+    showName: function () {
         // console.log(this);
         return `Name: ${this.name}. Age: ${this.age}`
     },
-    showAge: ()=> {
+    showAge: () => {
         // console.log(this);
         return `Age: ${this.age}`
     }
@@ -134,26 +134,26 @@ const student = {
 
 const materials = ['Hydrogen', 'Helium', 'Lithium', 'Beryllium'];
 
-console.log(materials.map(material => material.length));
+// console.log(materials.map(material => material.length));
 
-function sum(a, b){
-    return sum = a + b ;
+function sum(a, b) {
+    return sum = a + b;
 }
 // console.log(sum(10, 10));
 
 // arrow function==>
-const addition =  (a, b) => {
-        let sum = a + b;
-        return sum;
-    }
+const addition = (a, b) => {
+    let sum = a + b;
+    return sum;
+}
 // console.log(addition(10, 10));
 
-const addition1 = (a, b) => a+b;
+const addition1 = (a, b) => a + b;
 // console.log(addition1(10, 10));
 
-let numbers2 = [10, 20, 30, 40, 50 ,60, 70];
+let numbers2 = [10, 20, 30, 40, 50, 60, 70];
 // let [ten, twenty, ...seventy] =numbers2;
-let [ten, twenty, , , , ,seventy] =numbers2;
+let [ten, twenty, , , , , seventy] = numbers2;
 // console.log(seventy);
 // console.log(ten, twenty, ...seventy);
 // console.log([ten, twenty, seventy]);
@@ -169,10 +169,10 @@ const student1 = {
         bangla: 55
     }
 };
-const {age, name: fullName, marks: {physics:myPhysics, bangla: myBadLuck}} = student1;
+const { age, name: fullName, marks: { physics: myPhysics, bangla: myBadLuck } } = student1;
 // console.log(age, fullName, myBadLuck, myPhysics);
 
-const user = { 
+const user = {
     name: 'Joy Bangabondhu',
     age: 106,
     bio: 'leader of Bangladesh'
@@ -183,7 +183,7 @@ const entries = Object.entries(user);
 // console.log(entries); 
 // console.log(values);
 // console.log(keys);
-for(let element of entries) {
+for (let element of entries) {
     const [key, value] = element;
     // console.log(key, value);
 }
@@ -191,7 +191,7 @@ for(let element of entries) {
 // delete user.name;
 // console.log(user)
 
-const bankAccount ={
+const bankAccount = {
     accountName: "Mishkat Chowdhury",
     accountNum: 10004968737,
     balance: 70000,
@@ -205,7 +205,7 @@ bankAccount.balance = 500; //edit can be possible of any property
 // console.log(bankAccount);
 
 // freeze --> edit, add, delete is not possible.
-const nidReg ={
+const nidReg = {
     applicantsName: "Dhuku Mia",
     age: 23,
     permenantAddress: "Fatehabad, Hathazari, Chittagong",
@@ -228,12 +228,12 @@ let uniResultAche = null;
 name1 = "Shundor ali";
 // console.log(name2);
 // console.log(typeof name1, typeof name2, typeof boyoshAge, typeof isMarried, typeof salary, typeof uniResultAche);
- 
+
 //Non-primitive data type: object, array, function,
- let objStudent = { 
+let objStudent = {
     name: "Donald Trump"
 }
-let objStudent2 = {...objStudent};
+let objStudent2 = { ...objStudent };
 objStudent.age = 76;
 // console.log(objStudent2)
 
@@ -242,34 +242,34 @@ let arrOfNum2 = [...arrOfNum];
 arrOfNum.push(10);
 // console.log(arrOfNum2);
 
-let add = (a, b) => (a+b); 
+let add = (a, b) => (a + b);
 // console.log(typeof arrOfNum, typeof add, typeof objStudent);
 
 // Truthy & Falsy :------------------------------------------------ 
-if(0){
+if (0) {
     // console.log(0)
 } else {
     // console.log("0 is falsy value, so it do no enters if block.")
 }
-if(false) {
+if (false) {
     // console.log(false);
 } else {
     // console.log("false is a falsy value, so it do no enters if block.")
-} 
-if(NaN){ 
+}
+if (NaN) {
     // console.log(NaN);
 } else {
     // console.log("NaN is falsy value, so it do no enters if block.")
 }
-if(undefined) {
+if (undefined) {
     // console.log(undefined);   
 }
-if(null) {
+if (null) {
     // console.log(null);
-    
+
 }
 
-function myFunctionScope(){
+function myFunctionScope() {
     countryName = "Bangladesh";
 }
 myFunctionScope();
@@ -281,7 +281,7 @@ myFunctionScope();
 // Function to increment counter
 function closureTopic() {
     let increment = 0;
-    return function kichuIncrement () {
+    return function kichuIncrement() {
         increment++;
         return increment;
     }
@@ -293,7 +293,7 @@ let increment = closureTopic();
 
 function cashRegister() {
     let amountToPAy = 0;
-    return function(payableamount) {
+    return function (payableamount) {
         amountToPAy += payableamount;
         return amountToPAy;
     };
@@ -322,9 +322,9 @@ function Javacript() {
 
 
 
-function auction(){
+function auction() {
     let playerPriceInDollar = 0;
-    return function(auctionPrice) {
+    return function (auctionPrice) {
         playerPriceInDollar += auctionPrice;
         return playerPriceInDollar;
     }
@@ -345,7 +345,7 @@ function showMessage() {
 //Call Back function ----------------------------------------------
 function registerInformation(callbackfunction) {
     // console.log("User is registering, need more data!");
-    
+
     return callbackfunction();
 }
 function userBasicInfo() {
@@ -361,7 +361,7 @@ function academicInfo() {
     let student = {
         SSC: "GPA 5.00",
         HSC: "GPA 4.68",
-        BSc : "CGPA 3.88"
+        BSc: "CGPA 3.88"
     }
     return student;
 }
@@ -383,7 +383,7 @@ function greetUser(greet, user) {
     // console.log(greet);
 }
 function greet(user) {
-   return "Welcome, " + user;
+    return "Welcome, " + user;
 }
 
 // console.log(greetUser(greet, "Rahim"));
@@ -392,8 +392,8 @@ function evenOddCheck(evenOrOdd, a) {
 
     return evenOrOdd(a);
 }
-function evenOrOdd(a){
-    if(a%2 === 0) {
+function evenOrOdd(a) {
+    if (a % 2 === 0) {
         return "Even";
     } else {
         return "Odd";
@@ -423,7 +423,7 @@ let ageOfUser = 56;
 // console.log(nameOfUser, ageOfUser); // before copy of value in functon.
 
 function passByValue(rulerName, userAge) {
-    rulerName ="ALi Mahmud Khan";
+    rulerName = "ALi Mahmud Khan";
     userAge = 55;
     // console.log(rulerName, userAge);
 }
@@ -456,15 +456,26 @@ let f = 20;
 // console.log(f);
 
 // Slice and Reduce method
-let fruits =['Apple', 'Mango', 'Banana', 'Orange', 'Grape'];
+let fruits = ['Apple', 'Mango', 'Banana', 'Orange', 'Grape'];
 let slicedFruits = fruits.slice(1, 3);
 // console.log(slicedFruits);
 
 //quest : accumelator
 let number = [10, 20, 30, 40, 50];
 const sumReduce = number.reduce((accumelator, element) => {
-    console.log(`Accumulator--> ${accumelator}, Element--> ${element}` );
+    // console.log(`Accumulator--> ${accumelator}, Element--> ${element}` );
     return accumelator + element;
 }, 0)
-console.log(sumReduce);
-  
+// console.log(sumReduce);
+
+// array sort() method,,,
+
+const flavour = ["Vanilla", "Strawberry", "Chocolate", "Pineapple", "Jelly"]; 
+const fruitsName = ["Cherry", "Berry", "Dragon fruit", "Apple", "Elephant apple"];
+const sorting = flavour.sort();
+// console.log(sorting);
+// console.log(fruitsName.sort());
+
+const nums = [12, 34, 56, 76, 4, 35, 89, 23];
+// console.log(nums.sort((a, b) => a - b));
+// console.log(nums) // Array is referencial data type. so as sort() method will change the original array.
