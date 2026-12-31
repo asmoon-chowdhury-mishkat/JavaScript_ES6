@@ -608,3 +608,13 @@ const previewDiscount = (cart) => {
 
 };
 // console.log(previewDiscount(cart2));
+// ------Atlternative Way---------
+const previewDiscount1 = (cart) => {
+
+  const discountApply = cart.map(item =>{
+    const itemAfterDiscount = {...item, price: item.price - item.price * 0.1};
+    return itemAfterDiscount;
+  })
+  return discountApply;
+};
+// console.log(previewDiscount(cart2));
