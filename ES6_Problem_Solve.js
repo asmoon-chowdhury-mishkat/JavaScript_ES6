@@ -562,3 +562,49 @@ const sortAscending = (nums) => {
 // console.log(sortAscending([17, 10, 2, 25, 3, 35 , 11, 1]));
 // console.log(sortAscending([10, 8, 6, 4, 2, 0]));
 
+
+/*
+  Problem 21: Fix the Mutation Bug — Discount Preview
+  previewDiscount(cart) — should return a NEW array showing what each
+  cart item's price WOULD be after a 10% discount, WITHOUT changing
+  the original cart. The buggy version below accidentally mutates the
+  original objects because objects/arrays are passed by REFERENCE — writing to item.price inside map() edits the
+  very same object the original cart array points to.
+
+  Input:
+    cart = [
+      { name: "Pen", price: 100 },
+      { name: "Bag", price: 500 },
+    ]
+
+  Output (new array; original cart price fields unchanged):
+    [
+      { name: "Pen", price: 90 },
+      { name: "Bag", price: 450 },
+    ]
+*/
+// Buggy version (for live demo) — log cart before/after and watch the
+// ORIGINAL prices change even though we only meant to "preview".
+// ----Buggy code--------
+// const previewDiscount = (cart) => {
+//   return cart.map((item) => {
+//     const {price} = item;
+//     item = price - price * 0.1;
+//     // [...item];
+//     return item;
+//   });
+// };
+// ----Fixed code--------
+const cart2 = [
+  { name: "Bag", price: 500 },
+  { name: "Pen", price: 100 },
+]
+const previewDiscount = (cart) => {
+
+  return cart.map((item) => {
+    const {price} = item;
+    return {...item, price: item.price - item.price * 0.1};
+  });
+
+};
+// console.log(previewDiscount(cart2));
